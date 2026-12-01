@@ -1,0 +1,87 @@
+# Tokenify plugins for coding agents
+
+Generate images and video without leaving Claude Code or Codex. Tokenify's hosted MCP
+server quotes every generation before it runs, asks before anything at or above $1,
+and your agent saves the results straight into your project. Sign in once in the
+browser, then pay as you go. There's no subscription, and the balance never expires.
+
+This repository is a plugin marketplace with one plugin, `tokenify`. It has:
+
+- **The Tokenify MCP server** (`https://api.tokenify.dev/mcp`), with these tools:
+  - `list_models`, `estimate_cost`, `generate_image`, `generate_video`, `get_job`;
+  - `upload_file` and `create_upload`, for reference images, videos and audio;
+  - `get_balance` and `top_up`.
+- **Three skills:**
+  - `tokenify-media`: the core workflow (quote, confirm, generate, save into the project);
+  - `product-shot`: landing-page heroes, social cards, app icons, product photos;
+  - `video-ad`: short product videos and ads in 9:16, 16:9 or 1:1.
+
+Models include Seedance 2.0 / 2.5, MiniMax H3 (with cheaper Economy variants) and
+Seedream 5.0. See the [live catalogue and prices](https://www.tokenify.dev/pricing/).
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add tokenify-dev/tokenify-plugins
+/plugin install tokenify@tokenify
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add tokenify-dev/tokenify-plugins
+claude plugin install tokenify@tokenify
+```
+
+Start a new session and ask for an image. The first call opens a browser to sign in
+and choose the project and its spending limits.
+
+### Codex
+
+```bash
+codex plugin marketplace add tokenify-dev/tokenify-plugins
+codex plugin add tokenify@tokenify
+```
+
+You can also install **Tokenify** from the Plugins directory in the Codex or ChatGPT
+desktop app. On first use, sign in with `codex mcp login tokenify`, or with
+**Authenticate** in the app.
+
+To use only the MCP server from the Codex CLI:
+
+```bash
+codex mcp add tokenify --url https://api.tokenify.dev/mcp
+codex mcp login tokenify
+```
+
+### Skills only (any agent that reads skills)
+
+```bash
+npx skills add tokenify-dev/tokenify-plugins
+```
+
+The skills use the Tokenify MCP tools, so connect the MCP server too. Setup for other
+agents is in the [MCP guide](https://www.tokenify.dev/docs/mcp/), which covers Cursor,
+OpenCode, Hermes, OpenClaw and the claude.ai custom connector.
+
+## How spending works
+
+- The agent calls `estimate_cost` and tells you the price before each paid call.
+- At or above the project's confirmation amount ($1 unless you change it), Tokenify
+  refuses the call until the agent passes the price you agreed to.
+- You can set a daily limit and choose which kinds of model each connection may use.
+  You can also disconnect an agent at any time, from the console's **Agents** tab.
+- When the balance runs low, `top_up` gives you a payment link. You pay in your
+  browser, by card or crypto.
+
+## Links
+
+- [MCP guide](https://www.tokenify.dev/docs/mcp/) · [Pricing](https://www.tokenify.dev/pricing/) · [Claude Code](https://www.tokenify.dev/claude-code/) · [Codex](https://www.tokenify.dev/codex/)
+- [Privacy](https://www.tokenify.dev/privacy/) · [Terms](https://www.tokenify.dev/terms/)
+- Issues and requests: [GitHub issues](https://github.com/tokenify-dev/tokenify-plugins/issues)
+
+## License
+
+MIT

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tokenify": {
+      "type": "http",
+      "url": "https://api.tokenify.dev/mcp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "tokenify",
+  "description": "Tokenify for coding agents: generate images and video from Claude Code or Codex, priced before you spend and saved into your project.",
+  "owner": {
+    "name": "Tokenify",
+    "url": "https://www.tokenify.dev"
+  },
+  "plugins": [
+    {
+      "name": "tokenify",
+      "source": "./",
+      "description": "Images and video from your coding agent: quoted before you spend, confirmed at $1 or more, saved into your project. Hosted MCP server with browser sign-in, plus skills for product shots and short video ads."
+    }
+  ]
+}

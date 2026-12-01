@@ -1,0 +1,27 @@
+{
+  "name": "tokenify",
+  "displayName": "Tokenify",
+  "version": "0.1.0",
+  "description": "Generate images and video without leaving your coding agent. The hosted Tokenify MCP server quotes each generation, asks before anything at or above $1, and saves results into your project. Sign in once in the browser; pay as you go.",
+  "author": {
+    "name": "Tokenify",
+    "url": "https://www.tokenify.dev"
+  },
+  "homepage": "https://www.tokenify.dev",
+  "documentationUrl": "https://www.tokenify.dev/docs/mcp/",
+  "privacyPolicyUrl": "https://www.tokenify.dev/privacy/",
+  "termsOfServiceUrl": "https://www.tokenify.dev/terms/",
+  "supportUrl": "https://github.com/tokenify-dev/tokenify-plugins/issues",
+  "repository": "https://github.com/tokenify-dev/tokenify-plugins",
+  "license": "MIT",
+  "keywords": [
+    "image-generation",
+    "video-generation",
+    "mcp",
+    "seedance",
+    "minimax",
+    "seedream",
+    "tokenify"
+  ],
+  "skills": "./skills/"
+}
