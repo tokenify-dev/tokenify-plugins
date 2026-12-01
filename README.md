@@ -1,5 +1,7 @@
 # Tokenify plugins for coding agents
 
+[![Tokenify MCP connector](https://glama.ai/mcp/connectors/dev.tokenify/tokenify/badges/score.svg)](https://glama.ai/mcp/connectors/dev.tokenify/tokenify)
+
 Generate images and video without leaving Claude Code or Codex. Tokenify's hosted MCP
 server quotes every generation before it runs, asks before anything at or above $1,
 and your agent saves the results straight into your project. Sign in once in the
@@ -80,6 +82,7 @@ OpenCode, Hermes, OpenClaw and the claude.ai custom connector.
 
 - [MCP guide](https://www.tokenify.dev/docs/mcp/) · [Pricing](https://www.tokenify.dev/pricing/) · [Claude Code](https://www.tokenify.dev/claude-code/) · [Codex](https://www.tokenify.dev/codex/)
 - [Privacy](https://www.tokenify.dev/privacy/) · [Terms](https://www.tokenify.dev/terms/)
+- Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=dev.tokenify) as `dev.tokenify/tokenify`, and on [Glama](https://glama.ai/mcp/connectors/dev.tokenify/tokenify)
 - Issues and requests: [GitHub issues](https://github.com/tokenify-dev/tokenify-plugins/issues)
 
 ## License
