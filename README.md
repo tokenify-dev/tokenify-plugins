@@ -2,15 +2,17 @@
 
 [![Tokenify MCP connector](https://glama.ai/mcp/connectors/dev.tokenify/tokenify/badges/score.svg)](https://glama.ai/mcp/connectors/dev.tokenify/tokenify)
 
-Generate images and video without leaving Claude Code or Codex. Tokenify's hosted MCP
+Generate images and video without leaving Claude Code, Codex or Hermes Agent. Tokenify's hosted MCP
 server quotes every generation before it runs, asks before anything at or above $1,
 and your agent saves the results straight into your project. Sign in once in the
 browser, then pay as you go. There's no subscription, and the balance never expires.
 
-This repository is a plugin marketplace with one plugin, `tokenify`. It has:
+This repository is a plugin marketplace with one plugin, `tokenify`, and the same
+plugin as an [Agent Plugins](https://agent-plugins.org) v1 package (`plugin.json`,
+`mcp.json` and `skills/` at the root) for Hermes Agent. It has:
 
 - **The Tokenify MCP server** (`https://api.tokenify.dev/mcp`), with these tools:
-  - `list_models`, `estimate_cost`, `generate_image`, `generate_video`, `get_job`;
+  - `list_models`, `estimate_cost`, `generate_image`, `generate_video`, `upscale_video`, `get_job`;
   - `upload_file` and `create_upload`, for reference images, videos and audio;
   - `get_balance` and `top_up`.
 - **Three skills:**
@@ -58,6 +60,28 @@ codex mcp add tokenify --url https://api.tokenify.dev/mcp
 codex mcp login tokenify
 ```
 
+### Hermes Agent
+
+```bash
+hermes plugins install https://github.com/tokenify-dev/tokenify-plugins
+hermes mcp add tokenify --url https://api.tokenify.dev/mcp --auth oauth
+```
+
+The first command installs the skills and declares the server; the second signs in
+(run it in a real terminal: Hermes needs one for the browser sign-in, and it shows a box
+to paste the sign-in URL into if your browser is on another device). Until you sign in,
+calls to the server get 401. Without a browser, use a key with a daily budget instead:
+`hermes mcp add tokenify --url https://api.tokenify.dev/mcp --auth header`.
+More on the [Hermes Agent page](https://www.tokenify.dev/hermes-agent/).
+
+### Every agent on this computer at once
+
+Tokenify's [one-line installer](https://www.tokenify.dev/install.sh) (the command is on
+any [model page](https://www.tokenify.dev/models/) under **Add to your agent**) adds the
+server to Claude Code, Codex, Cursor, OpenCode, Kilo Code, OpenClaw and pi. It skips any
+agent that already has `tokenify`, prints how to undo each change, and writes no key.
+Read it before you run it.
+
 ### Skills only (any agent that reads skills)
 
 ```bash
@@ -65,8 +89,9 @@ npx skills add tokenify-dev/tokenify-plugins
 ```
 
 The skills use the Tokenify MCP tools, so connect the MCP server too. Setup for other
-agents is in the [MCP guide](https://www.tokenify.dev/docs/mcp/), which covers Cursor,
-OpenCode, Hermes, OpenClaw and the claude.ai custom connector.
+agents is in the [MCP guide](https://www.tokenify.dev/docs/mcp/) and the agent pages
+(Cursor, OpenCode and Kilo Code, OpenClaw, pi, Antigravity, Kimi Code, Qoder and the
+claude.ai custom connector).
 
 ## How spending works
 
@@ -78,9 +103,24 @@ OpenCode, Hermes, OpenClaw and the claude.ai custom connector.
 - When the balance runs low, `top_up` gives you a payment link. You pay in your
   browser, by card or crypto.
 
+## What goes where
+
+- There is no local code: the plugin is configuration and skills. Every tool call goes
+  to Tokenify's hosted server at `api.tokenify.dev`, signed in as you.
+- Prompts, and any image, video or audio you upload as a reference, are sent to
+  Tokenify, which passes them to the model that runs the generation. The results come
+  back as links that work for 7 days, and the agent downloads them into your project.
+- Generations spend your Tokenify prepaid balance, in US dollars. Calls below the
+  project's confirmation amount run without a further prompt from Tokenify; at or
+  above it the server refuses until you agree to the price. A daily limit, if you set
+  one, is enforced by the server.
+- Sign-in tokens are kept by your agent's MCP client (Hermes stores them in its own
+  profile). The plugin itself stores nothing and sends no telemetry.
+- The tool list is served by the remote server at run time.
+
 ## Links
 
-- [MCP guide](https://www.tokenify.dev/docs/mcp/) · [Pricing](https://www.tokenify.dev/pricing/) · [Claude Code](https://www.tokenify.dev/claude-code/) · [Codex](https://www.tokenify.dev/codex/)
+- [MCP guide](https://www.tokenify.dev/docs/mcp/) · [Pricing](https://www.tokenify.dev/pricing/) · [Claude Code](https://www.tokenify.dev/claude-code/) · [Codex](https://www.tokenify.dev/codex/) · [Hermes Agent](https://www.tokenify.dev/hermes-agent/)
 - [Privacy](https://www.tokenify.dev/privacy/) · [Terms](https://www.tokenify.dev/terms/)
 - Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=dev.tokenify) as `dev.tokenify/tokenify`, and on [Glama](https://glama.ai/mcp/connectors/dev.tokenify/tokenify)
 - Issues and requests: [GitHub issues](https://github.com/tokenify-dev/tokenify-plugins/issues)

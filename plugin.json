@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tokenify",
+  "version": "0.1.0",
+  "description": "Generate images and video from your agent through the hosted Tokenify MCP server: it quotes each generation, refuses one at or above $1 until you agree, and returns the files as links to save into your project. Pay as you go.",
+  "author": {
+    "name": "Tokenify",
+    "url": "https://www.tokenify.dev"
+  },
+  "homepage": "https://www.tokenify.dev/hermes-agent/",
+  "repository": "https://github.com/tokenify-dev/tokenify-plugins",
+  "license": "MIT",
+  "keywords": ["image-generation", "video-generation", "seedance", "minimax", "seedream", "mcp"]
+}
