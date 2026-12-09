@@ -22,6 +22,7 @@ it before you quote.
 | Final for social | Seedance 2.5 or MiniMax H3 at 720p/768p |
 | Best quality | The top model in the family the user prefers, at its highest listed resolution |
 | Long takes (up to 30 s) or 4K | WAND Vega 1.5 (Pro for demanding motion, Lite to keep the price down) |
+| One continuous take up to 45 s, or editing / extending a clip you already have | HappyWan (Prime is faster; a 45 s 1080p clip can take ~40 minutes, so tell the user and poll with `get_job`) |
 
 - Check the durations and resolutions each model lists with `list_models`.
 - The price is per second and depends on the resolution, so quote before choosing
