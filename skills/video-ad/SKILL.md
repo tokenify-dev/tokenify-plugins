@@ -21,6 +21,7 @@ it before you quote.
 | Cheap draft to check the idea | Seedance 2.0 Mini at 480p, or MiniMax H3 Economy (cheaper, but slower) |
 | Final for social | Seedance 2.5 or MiniMax H3 at 720p/768p |
 | Best quality | The top model in the family the user prefers, at its highest listed resolution |
+| Long takes (up to 30 s) or 4K | WAND Vega 1.5 (Pro for demanding motion, Lite to keep the price down) |
 
 - Check the durations and resolutions each model lists with `list_models`.
 - The price is per second and depends on the resolution, so quote before choosing
